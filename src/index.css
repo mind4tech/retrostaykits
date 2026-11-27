@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bungee', 'Impact', sans-serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --color-night: #120f30;
+    --color-deep: #0b0920;
+    --color-surface: #1b1747;
+    --color-pink: #ff4d94;
+    --color-cyan: #35e6d8;
+    --color-sun: #ffc93c;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-night);
+    color: #f5f1ff;
+  }
+}
+
+.font-display {
+  font-family: 'Bungee', cursive, sans-serif;
+}
+
+.font-body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* Neon glow classes */
+.neon-pink {
+  color: #ffe8f2;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ff4d94,
+    0 0 20px #ff4d94,
+    0 0 40px #ff4d94,
+    0 0 80px rgba(255, 77, 148, 0.6);
+}
+
+.neon-cyan {
+  color: #e0fcfb;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #35e6d8,
+    0 0 20px #35e6d8,
+    0 0 40px #35e6d8,
+    0 0 80px rgba(53, 230, 216, 0.6);
+}
+
+.neon-purple {
+  color: #f6e8ff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #b84dff,
+    0 0 20px #b84dff,
+    0 0 40px #b84dff,
+    0 0 80px rgba(184, 77, 255, 0.65);
+}
+
+.neon-blue {
+  color: #e0eeff;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #3b82f6,
+    0 0 20px #3b82f6,
+    0 0 40px #3b82f6,
+    0 0 80px rgba(59, 130, 246, 0.65);
+}
+
+.neon-green {
+  color: #e8fff0;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #22c55e,
+    0 0 20px #22c55e,
+    0 0 40px #22c55e,
+    0 0 80px rgba(34, 197, 94, 0.65);
+}
+
+.neon-orange {
+  color: #fff2e5;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ff7a00,
+    0 0 20px #ff7a00,
+    0 0 40px #ff7a00,
+    0 0 80px rgba(255, 122, 0, 0.65);
+}
+
+.neon-red {
+  color: #ffe8eb;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ef4444,
+    0 0 20px #ef4444,
+    0 0 40px #ef4444,
+    0 0 80px rgba(239, 68, 68, 0.65);
+}
+
+.neon-yellow {
+  color: #fffbe5;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ffc93c,
+    0 0 20px #ffc93c,
+    0 0 40px #ffc93c,
+    0 0 80px rgba(255, 201, 60, 0.65);
+}
+
+.neon-white {
+  color: #ffffff;
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 10px #ffffff,
+    0 0 25px rgba(255, 255, 255, 0.9),
+    0 0 45px rgba(255, 255, 255, 0.7),
+    0 0 80px rgba(255, 255, 255, 0.5);
+}
+
+.neon-sun {
+  color: #fff9e6;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #ffc93c,
+    0 0 20px #ffc93c,
+    0 0 40px #ffc93c,
+    0 0 80px rgba(255, 201, 60, 0.6);
+}
+
+.neon-mint {
+  color: #ebfff5;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 10px #10b981,
+    0 0 20px #10b981,
+    0 0 40px #10b981,
+    0 0 80px rgba(16, 185, 129, 0.6);
+}
+
+.neon-box-pink {
+  box-shadow: 0 0 15px rgba(255, 77, 148, 0.4), inset 0 0 15px rgba(255, 77, 148, 0.2);
+}
+
+.neon-box-cyan {
+  box-shadow: 0 0 15px rgba(53, 230, 216, 0.4), inset 0 0 15px rgba(53, 230, 216, 0.2);
+}
+
+/* Retro CRT scanlines overlay */
+.retro-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+@keyframes neonFlicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 1;
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.35;
+  }
+}
+
+.animate-flicker {
+  animation: neonFlicker 3.5s infinite;
+}

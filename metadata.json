@@ -1,0 +1,6 @@
+{
+  "name": "RetroStay - Game Den Kits for Vacation Rentals",
+  "description": "Turn any Airbnb or vacation rental into an irresistible Game Room. Complete plug-and-play retro consoles, neon LED signs, aluminum arcade wall art, and guest care kits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

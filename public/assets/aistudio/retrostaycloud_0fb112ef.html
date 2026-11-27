@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroStay | Game Den kits for vacation rentals</title>
+<meta name="description" content="Turn any vacation rental into a Game Room. Retro console, neon sign, wall art and a simple install guide in one kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1b1747; --deep:#13103a; --pink:#ff4d94; --cyan:#35e6d8; --sun:#ffc93c; --ink:#f5f1ff; --mute:#b9b3e0;
+  --display:'Bungee','Impact','Arial Black',sans-serif; --body:'DM Sans','Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:var(--display);font-size:20px;text-decoration:none;color:var(--sun)}
+nav a{margin-left:20px;text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:48px 0 72px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:0 0 18px}
+.lead{font-size:19px;color:var(--mute);max-width:46ch;margin:0 0 28px}
+.btn{display:inline-block;background:var(--pink);color:#fff;font:700 17px var(--body);padding:14px 26px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff6aa7}
+.btn.alt{background:transparent;border:2px solid var(--cyan);color:var(--cyan);margin-left:10px}
+.btn.alt:hover{background:var(--cyan);color:var(--deep)}
+
+.sign{background:var(--deep);border-radius:14px;padding:46px 20px;text-align:center;box-shadow:inset 0 0 60px rgba(0,0,0,.55)}
+.neon{font-family:var(--display);font-size:clamp(34px,6vw,54px);line-height:1.1;color:#ffe6f2;
+  text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 30px var(--pink),0 0 60px var(--pink);animation:flick 2.4s .3s 1 both}
+.sign small{display:block;margin-top:18px;color:var(--mute);font-size:14px}
+@keyframes flick{0%,18%,22%,60%{opacity:.25}20%,40%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.neon{animation:none}html{scroll-behavior:auto}}
+
+section{padding:64px 0}
+section.band{background:var(--deep)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,4vw,38px);margin:0 0 12px}
+.sub{color:var(--mute);margin:0 0 36px;max-width:60ch}
+
+.included{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:8px}
+.item{border-left:4px solid var(--cyan);padding:4px 0 4px 14px}
+.item b{display:block}
+.item span{color:var(--mute);font-size:15px}
+
+.bundles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;align-items:stretch}
+.card{background:var(--night);border:2px solid #3a3480;border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.card.top{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 28px rgba(255,77,148,.35)}
+.badge{align-self:flex-start;background:var(--pink);color:#fff;font:700 13px var(--body);padding:3px 10px;border-radius:20px;margin-bottom:10px}
+.card h3{font-family:var(--display);font-weight:400;font-size:26px;margin:0}
+.console{color:var(--cyan);font-weight:500;margin:2px 0 14px}
+.ph{border:2px dashed #5a53a8;border-radius:8px;min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:14px;padding:10px;margin-bottom:14px}
+.price{font-family:var(--display);font-size:38px;color:var(--sun);margin:4px 0 2px}
+.price small{font:400 14px var(--body);color:var(--mute)}
+.card ul{padding-left:20px;margin:12px 0 20px;color:var(--ink)}
+.card li{margin-bottom:4px}
+.card .btn{margin-top:auto;text-align:center}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--night);border-radius:10px;padding:18px 18px 18px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--deep);font:400 18px/34px var(--display);text-align:center}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gallery .ph{min-height:170px;margin:0}
+
+details{background:var(--deep);border-radius:8px;margin-bottom:10px;padding:14px 18px}
+section.band details{background:var(--night)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--mute)}
+
+form{display:grid;gap:14px;max-width:620px}
+label{font-weight:500;display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--deep);border:2px solid #3a3480;border-radius:6px;padding:11px 12px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);outline:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{color:var(--mute);font-size:14px}
+footer{padding:36px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid #3a3480}
+footer p{margin:6px 0;max-width:80ch}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:24px}
+  .row{grid-template-columns:1fr}
+  nav a:not(:last-child){display:none}
+  .btn.alt{margin:12px 0 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">RetroStay</a>
+    <nav><a href="#kits">Kits</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="#reserve">Reserve a kit</a></nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1>Give your guests a Game Room to remember</h1>
+      <p class="lead">A retro console, a glowing neon sign and wall art, boxed with a simple install guide. Set it up in under an hour and it shows up in your listing photos and your reviews.</p>
+      <a class="btn" href="#kits">See the kits</a><a class="btn alt" href="#reserve">Reserve a kit</a>
+    </div>
+    <div class="sign" aria-hidden="true">
+      <div class="neon">Game<br>Room</div>
+      <small>Included in every kit</small>
+    </div>
+  </div>
+</div>
+
+<section class="band" id="kits">
+  <div class="wrap">
+    <h2>Pick your Game Den kit</h2>
+    <p class="sub">Every kit has the same Game Room look. You choose the console. We are filling first-run orders now, in limited quantities.</p>
+    <div class="bundles">
+
+      <article class="card">
+        <h3>Deluxe</h3>
+        <p class="console">Atari Flashback 8 Deluxe</p>
+        <div class="ph">[PHOTO: Deluxe kit set up]</div>
+        <p class="price" data-price="PRICE_DELUXE">$169 <small>per kit</small></p>
+        <ul>
+          <li>Console with its factory games</li>
+          <li>"Game Room" neon sign</li>
+          <li>2 aluminum wall signs</li>
+          <li>Install guide and guest care card</li>
+        </ul>
+        <a class="btn" href="#reserve" data-pick="Deluxe">Reserve Deluxe</a>
+      </article>
+
+      <article class="card top">
+        <span class="badge">Most popular</span>
+        <h3>Premium</h3>
+        <p class="console">Atari Flashback 9</p>
+        <div class="ph">[PHOTO: Premium kit set up]</div>
+        <p class="price" data-price="PRICE_PREMIUM">$189 <small>per kit</small></p>
+        <ul>
+          <li>Console with its factory games</li>
+          <li>"Game Room" neon sign</li>
+          <li>2 aluminum wall signs</li>
+          <li>Install guide and guest care card</li>
+        </ul>
+        <a class="btn" href="#reserve" data-pick="Premium">Reserve Premium</a>
+      </article>
+
+      <article class="card">
+        <h3>Ultimate</h3>
+        <p class="console">Atari Game Station Pro</p>
+        <div class="ph">[PHOTO: Ultimate kit set up]</div>
+        <p class="price" data-price="PRICE_ULTIMATE">$229 <small>per kit</small></p>
+        <ul>
+          <li>Console with its factory games</li>
+          <li>"Game Room" neon sign</li>
+          <li>2 aluminum wall signs</li>
+          <li>Install guide and guest care card</li>
+        </ul>
+        <a class="btn" href="#reserve" data-pick="Ultimate">Reserve Ultimate</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What comes in the box</h2>
+    <p class="sub">Everything a guest sees is ready to hang or plug in.</p>
+    <div class="included">
+      <div class="item"><b>Retro console</b><span>Original, unmodified, with controllers and cables.</span></div>
+      <div class="item"><b>Neon "Game Room" sign</b><span>LED, with its own adapter.</span></div>
+      <div class="item"><b>Two aluminum wall signs</b><span>Retro arcade style, no brand logos.</span></div>
+      <div class="item"><b>Install guide</b><span>Step by step, in English and Spanish.</span></div>
+      <div class="item"><b>Guest care card</b><span>Print-ready note to leave by the TV.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">No installer, no tools beyond a clean wall.</p>
+    <ol class="steps">
+      <li><b>Reserve your kits.</b><br>Tell us how many properties you manage.</li>
+      <li><b>Unbox and connect.</b><br>Plug the console into the TV and test a game.</li>
+      <li><b>Hang the signs.</b><br>Removable strips keep walls undamaged.</li>
+      <li><b>Leave the care card.</b><br>Guests know how to treat the kit.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kits in real rentals</h2>
+    <p class="sub">Photos coming soon.</p>
+    <div class="gallery">
+      <div class="ph">[PHOTO: living room]</div>
+      <div class="ph">[PHOTO: game loft]</div>
+      <div class="ph">[PHOTO: neon sign close-up]</div>
+      <div class="ph">[PHOTO: cabin or condo]</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Which games are on the console?</summary><p>Each console plays the games built in at the factory. We do not add games or modify the hardware.</p></details>
+    <details><summary>Do I need a technician?</summary><p>No. The guide covers every step and the signs hang with removable adhesive strips.</p></details>
+    <details><summary>What if a piece arrives damaged?</summary><p>Send us photos within 7 days of delivery and we replace it at no cost. The warranty covers factory defects and shipping damage.</p></details>
+    <details><summary>What if a guest breaks or takes something?</summary><p>After delivery the kit belongs to you, so damage or loss is yours to handle under your booking terms. We sell replacement parts, and the guest care card helps prevent problems.</p></details>
+    <details><summary>Can I order for several properties?</summary><p>Yes. Mention the quantity in the form and we will quote a volume order.</p></details>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <h2>Reserve a kit</h2>
+    <p class="sub">This opens an email to us with your details. We reply within 2 business days with availability and shipping.</p>
+    <form id="f">
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Company or properties<input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <div class="row">
+        <label>Kit
+          <select name="kit" id="kit">
+            <option>Deluxe</option><option selected>Premium</option><option>Ultimate</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>How many kits<input type="number" name="qty" min="1" value="1"></label>
+      </div>
+      <label>Message (optional)<textarea name="msg" rows="3"></textarea></label>
+      <button class="btn" type="submit">Send reservation request</button>
+      <p class="note">Prefer to write directly? <a href="mailto:info@retrostay.net">info@retrostay.net</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>RetroStay</b> | <a href="mailto:info@retrostay.net">info@retrostay.net</a></p>
+    <p>RetroStay is an independent startup and is not affiliated with or endorsed by Atari or AtGames. Atari and related product names are trademarks of their respective owners and are used only to identify the consoles included in each kit. Consoles are sold unmodified.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-pick]').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('kit').value=a.dataset.pick;});
+});
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target);
+  var body='Name: '+d.get('name')+'\nCompany: '+d.get('company')+'\nEmail: '+d.get('email')+'\nPhone: '+d.get('phone')+
+    '\nKit: '+d.get('kit')+'\nQuantity: '+d.get('qty')+'\n\n'+d.get('msg');
+  location.href='mailto:info@retrostay.net?subject='+encodeURIComponent('Kit reservation: '+d.get('kit'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        try {
+          var _fetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() {
+              return _fetch;
+            },
+            set: function(val) {
+              _fetch = val;
+            }
+          });
+        } catch (e) {
+          // Ignore
+        }
+      })();
+    </script>
+    <title>RetroStay - Game Den Kits for Vacation Rentals</title>
+    <meta name="description" content="Turn any Airbnb or vacation rental into an irresistible Game Room. Complete plug-and-play retro consoles, neon LED signs, aluminum arcade wall art, and guest care kits." />
+    <meta property="og:title" content="RetroStay - Game Den Kits for Vacation Rentals" />
+    <meta property="og:description" content="Turn any Airbnb or vacation rental into an irresistible Game Room. Complete plug-and-play retro consoles, neon LED signs, aluminum arcade wall art, and guest care kits." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#120f30] text-[#f5f1ff] antialiased selection:bg-[#ff4d94] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
