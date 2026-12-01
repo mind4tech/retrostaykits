@@ -17,7 +17,7 @@ import { Language } from './types';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
-  const [selectedKitId, setSelectedKitId] = useState<'deluxe' | 'premium' | 'ultimate' | 'custom'>('premium');
+  const [selectedKitId, setSelectedKitId] = useState<'deluxe' | 'premium' | 'ultimate' | 'custom'>('deluxe');
   const [reserveQty, setReserveQty] = useState<number>(1);
   const [customNeonText] = useState('GAME ROOM');
 

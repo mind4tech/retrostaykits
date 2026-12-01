@@ -9,6 +9,8 @@ import {
   Package,
   MessageSquare,
   Loader2,
+  AlertTriangle,
+  CheckCircle2,
 } from 'lucide-react';
 import { Language } from '../types';
 import { playSound } from '../utils/sound';
@@ -21,7 +23,8 @@ interface ReserveSectionProps {
   customNeonText: string;
 }
 
-const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/info@retrostay.net';
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = 'bd76e685-35e7-453f-89bb-7b6d585137be';
 
 export const ReserveSection: React.FC<ReserveSectionProps> = ({
   lang,
@@ -57,6 +60,16 @@ export const ReserveSection: React.FC<ReserveSectionProps> = ({
   }, [selectedKitId, customNeonText]);
 
   const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!submitSuccess) return;
+    const timer = setTimeout(() => {
+      setSubmitSuccess(false);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [submitSuccess]);
 
   const isCustomKit = selectedKitId === 'custom';
 
@@ -142,7 +155,7 @@ Cantidad: ${qty}
 Texto del Letrero Neón: ${neonDisplay}
 Total Estimado: ${totalLineEs}
 
-Mensaje del Anfitrião:
+Mensaje del Anfitrión:
 ${message || 'Sin notas adicionales.'}`;
     }
 
@@ -182,58 +195,95 @@ ${message || 'No additional notes.'}`;
     setHoneypot('');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSending) return;
 
     setIsSending(true);
+    setErrorMessage('');
+    setSubmitSuccess(false);
 
     const code = `RS-${Math.floor(10000 + Math.random() * 90000)}`;
     const kitLabel = getKitDisplayName(selectedKitId);
     const formattedMessage = getSummaryText(code);
 
-    const payload = {
-      _subject: getSubjectText(code),
-      _replyto: email,
-      _template: 'table',
-      _captcha: 'false',
-      _honey: honeypot,
-      reservation_code: code,
-      name,
-      email,
-      company: company || 'N/A',
-      phone: phone || 'N/A',
-      kit: kitLabel,
-      quantity: String(qty),
-      neon_text: neonText,
-      estimated_total: estimatedTotalDisplay,
-      language: lang.toUpperCase(),
-      message: formattedMessage,
-    };
+    const formData = new FormData();
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    formData.append('subject', getSubjectText(code));
+    formData.append('from_name', 'RetroStay Kit Reservation');
+    formData.append('replyto', email);
+    if (honeypot) {
+      formData.append('botcheck', honeypot);
+    }
+    formData.append('reservation_code', code);
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('company', company || 'N/A');
+    formData.append('phone', phone || 'N/A');
+    formData.append('kit', kitLabel);
+    formData.append('quantity', String(qty));
+    formData.append('neon_text', neonText);
+    formData.append('estimated_total', estimatedTotalDisplay);
+    formData.append('language', lang.toUpperCase());
+    formData.append('message', formattedMessage);
 
-    // Clear filled-in form fields immediately when Submit is pressed
+    // Instant UI feedback: clear filled fields and unlock form right away
     clearFormFields();
     playSound('coin');
+    setTimeout(() => setIsSending(false), 500);
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000);
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
 
-    try {
-      await fetch(FORMSUBMIT_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
+    void fetch(WEB3FORMS_ENDPOINT, {
+      method: 'POST',
+      keepalive: true,
+      body: formData,
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        clearTimeout(timeoutId);
+        const result = (await response.json().catch(() => ({}))) as {
+          success?: boolean | string;
+          message?: string;
+        };
+
+        const isSuccess =
+          response.ok && (result.success === true || result.success === 'true');
+
+        if (!isSuccess) {
+          setSubmitSuccess(false);
+          const rawMsg = (result.message || '').trim();
+          setErrorMessage(
+            rawMsg ||
+              (lang === 'pt'
+                ? `Erro ao enviar pelo Web3Forms (${response.status}).`
+                : lang === 'es'
+                ? `Error al enviar por Web3Forms (${response.status}).`
+                : `Web3Forms returned an error (${response.status}).`)
+          );
+          return;
+        }
+
+        setSubmitSuccess(true);
+      })
+      .catch((error: unknown) => {
+        clearTimeout(timeoutId);
+        const isAbort = error instanceof Error && error.name === 'AbortError';
+        setErrorMessage(
+          isAbort
+            ? lang === 'pt'
+              ? 'Tempo limite esgotado ao conectar com o Web3Forms.'
+              : lang === 'es'
+              ? 'Se agotó el tiempo de espera al conectar con Web3Forms.'
+              : 'Request timed out while connecting to Web3Forms.'
+            : lang === 'pt'
+            ? 'Erro de conexão com o Web3Forms.'
+            : lang === 'es'
+            ? 'Error de conexión con Web3Forms.'
+            : 'Network error connecting to Web3Forms.'
+        );
       });
-    } catch {
-      // Silent submission: no status or error messages shown on the page
-    } finally {
-      clearTimeout(timeoutId);
-      setIsSending(false);
-    }
   };
 
   return (
@@ -268,11 +318,30 @@ ${message || 'No additional notes.'}`;
 
         {/* Form */}
         <div className="bg-[#15113d] border-2 border-[#3a3480] rounded-2xl p-6 sm:p-10 shadow-2xl">
+          {errorMessage && (
+            <div
+              role="alert"
+              className="mb-6 p-4 rounded-xl bg-[#3a1226] border border-[#ff4d6d] text-sm text-[#ffd6de] flex items-start gap-3"
+            >
+              <AlertTriangle className="w-5 h-5 text-[#ff6b81] shrink-0 mt-0.5" />
+              <div>
+                <div className="font-bold text-white">
+                  {lang === 'pt'
+                    ? 'Não foi possível enviar o e-mail'
+                    : lang === 'es'
+                    ? 'No se pudo enviar el correo'
+                    : 'Could not send email'}
+                </div>
+                <p className="text-xs mt-1">{errorMessage}</p>
+              </div>
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-6">
-              {/* FormSubmit Honeypot */}
+              {/* Web3Forms Honeypot */}
               <input
                 type="text"
-                name="_honey"
+                name="botcheck"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
                 style={{ display: 'none' }}
@@ -349,6 +418,7 @@ ${message || 'No additional notes.'}`;
                     </button>
                     <input
                       type="number"
+                      name="quantity"
                       min="1"
                       max="50"
                       value={qty}
@@ -389,6 +459,7 @@ ${message || 'No additional notes.'}`;
                   </label>
                   <input
                     type="text"
+                    name="neon_text"
                     value={neonText}
                     onChange={(e) => setNeonText(e.target.value.toUpperCase())}
                     placeholder={isCustomKit ? '' : 'GAME ROOM'}
@@ -412,6 +483,7 @@ ${message || 'No additional notes.'}`;
                   </label>
                   <input
                     type="text"
+                    name="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -439,6 +511,7 @@ ${message || 'No additional notes.'}`;
                   </label>
                   <input
                     type="text"
+                    name="company"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={
@@ -465,6 +538,7 @@ ${message || 'No additional notes.'}`;
                   </label>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -492,6 +566,7 @@ ${message || 'No additional notes.'}`;
                   </label>
                   <input
                     type="tel"
+                    name="phone"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={lang === 'pt' ? '+55 (11) 99999-9999' : '+1 (555) 234-5678'}
@@ -513,6 +588,7 @@ ${message || 'No additional notes.'}`;
                   </span>
                 </label>
                 <textarea
+                  name="message"
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
@@ -598,6 +674,32 @@ ${message || 'No additional notes.'}`;
                   </span>
                 </p>
               </div>
+
+              {submitSuccess && !errorMessage && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="p-4 rounded-xl bg-[#0d2e26] border border-[#10b981] text-sm text-[#d1fae5] flex items-start gap-3 animate-in fade-in"
+                >
+                  <CheckCircle2 className="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold text-white">
+                      {lang === 'pt'
+                        ? 'E-mail enviado com sucesso!'
+                        : lang === 'es'
+                        ? '¡Correo enviado correctamente!'
+                        : 'Email sent successfully!'}
+                    </div>
+                    <p className="text-xs mt-1 text-[#a7f3d0]">
+                      {lang === 'pt'
+                        ? 'Sua solicitação de reserva foi enviada para info@retrostay.net. Responderemos em breve.'
+                        : lang === 'es'
+                        ? 'Tu solicitud de reserva fue enviada a info@retrostay.net. Te responderemos pronto.'
+                        : 'Your reservation request was sent to info@retrostay.net. We will reply shortly.'}
+                    </p>
+                  </div>
+                </div>
+              )}
             </form>
           </div>
       </div>
