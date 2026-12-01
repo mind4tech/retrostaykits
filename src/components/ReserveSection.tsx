@@ -11,6 +11,7 @@ import {
   Loader2,
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
 } from 'lucide-react';
 import { Language } from '../types';
 import { playSound } from '../utils/sound';
@@ -457,14 +458,32 @@ ${message || 'No additional notes.'}`;
                         : 'Neon Sign Text Preference'}
                     </span>
                   </label>
-                  <input
-                    type="text"
-                    name="neon_text"
-                    value={neonText}
-                    onChange={(e) => setNeonText(e.target.value.toUpperCase())}
-                    placeholder={isCustomKit ? '' : 'GAME ROOM'}
-                    className="w-full h-11 bg-[#0b0920] border-2 border-[#3a3480] focus:border-[#35e6d8] rounded-lg px-3.5 text-white font-display text-xs tracking-wider uppercase outline-none transition-colors"
-                  />
+                  <div className="relative">
+                    <select
+                      name="neon_text"
+                      value={neonText}
+                      onChange={(e) => {
+                        playSound('blip');
+                        setNeonText(e.target.value);
+                      }}
+                      className="w-full h-11 appearance-none bg-[#0b0920] border-2 border-[#3a3480] focus:border-[#35e6d8] rounded-lg px-3.5 pr-10 text-white font-display text-xs tracking-wider uppercase outline-none transition-colors cursor-pointer"
+                    >
+                      {isCustomKit && <option value="" className="bg-[#0b0920] text-white" />}
+                      <option value="GAME ROOM" className="bg-[#0b0920] text-white">
+                        Game Room
+                      </option>
+                      <option value="GAME ZONE" className="bg-[#0b0920] text-white">
+                        Game Zone
+                      </option>
+                      <option value="GAME ON" className="bg-[#0b0920] text-white">
+                        Game On
+                      </option>
+                      <option value="GAME DEN" className="bg-[#0b0920] text-white">
+                        Game Den
+                      </option>
+                    </select>
+                    <ChevronDown className="w-4 h-4 text-[#b9b3e0] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  </div>
                 </div>
               </div>
 
