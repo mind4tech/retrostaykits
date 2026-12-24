@@ -76,12 +76,12 @@ export const ReserveSection: React.FC<ReserveSectionProps> = ({
 
   // Price calculations
   const kitPrices: Record<string, number> = {
-    deluxe: 169,
-    premium: 189,
-    ultimate: 229,
+    deluxe: 119,
+    premium: 176,
+    ultimate: 233,
   };
 
-  const unitPrice = isCustomKit ? 0 : kitPrices[selectedKitId] || 189;
+  const unitPrice = isCustomKit ? 0 : kitPrices[selectedKitId] || 176;
   const subtotal = unitPrice * qty;
 
   // Bulk discounts (only for fixed-price kits)
@@ -361,9 +361,9 @@ ${message || 'No additional notes.'}`;
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {[
-                    { id: 'deluxe', label: 'Deluxe ($169)' },
-                    { id: 'premium', label: 'Premium ($189)' },
-                    { id: 'ultimate', label: 'Ultimate ($229)' },
+                    { id: 'deluxe', label: 'Deluxe ($119)' },
+                    { id: 'premium', label: 'Premium ($176)' },
+                    { id: 'ultimate', label: 'Ultimate ($233)' },
                     {
                       id: 'custom',
                       label:

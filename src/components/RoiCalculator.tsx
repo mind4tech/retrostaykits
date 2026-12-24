@@ -13,7 +13,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ lang }) => {
   const [bookedNights, setBookedNights] = useState<number>(17);
   const [rateLift, setRateLift] = useState<number>(18);
 
-  const kitCost = 189; // Standard Premium Kit price benchmark
+  const kitCost = 176; // Standard Premium Kit price benchmark
 
   // Calculations
   const monthlyExtraPerProp = bookedNights * rateLift;

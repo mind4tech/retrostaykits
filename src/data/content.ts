@@ -10,7 +10,7 @@ export const KITS_DATA: KitOption[] = [
       pt: 'Nostalgia clássica do Atari para quartos acolhedores e aluguel por temporada'
     },
     consoleModel: 'Atari Flashback 8',
-    price: 169,
+    price: 119,
     image: '/assets/images/deluxe_clean_wood_final.jpg',
     highlights: {
       en: [
@@ -77,7 +77,7 @@ export const KITS_DATA: KitOption[] = [
       pt: 'O kit mais popular — imagem HD 720p nítida e joysticks com fio'
     },
     consoleModel: 'Atari Flashback 9',
-    price: 189,
+    price: 176,
     popular: true,
     image: '/assets/images/premium_old_school_gamer.jpg',
     highlights: {
@@ -148,7 +148,7 @@ export const KITS_DATA: KitOption[] = [
       pt: 'A experiência arcade definitiva para chalés, lofts e casas de temporada'
     },
     consoleModel: 'My Arcade Atari Gamestation Pro',
-    price: 229,
+    price: 233,
     image: '/assets/images/ultimate_gamer_at_work.jpg',
     highlights: {
       en: [
